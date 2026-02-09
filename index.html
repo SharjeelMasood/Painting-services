@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jerrys Painting Services Inc | Professional Demo</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+<style>
+:root{
+  --primary:#0b2c4d;
+  --accent:#ff7f50;  /* coral orange */
+  --light-bg:#fefcf9;
+  --dark:#0f172a;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:var(--light-bg);color:#111;}
+
+/* HEADER */
+header{
+  position:fixed;width:100%;background:var(--primary);padding:15px 50px;display:flex;justify-content:space-between;align-items:center;z-index:999;box-shadow:0 2px 15px rgba(0,0,0,0.2);
+}
+header .logo{color:#fff;font-size:24px;font-weight:700;}
+nav ul{list-style:none;display:flex;gap:30px;}
+nav ul li a{color:#fff;text-decoration:none;font-size:15px;transition:.3s;}
+nav ul li a:hover{color:var(--accent);}
+.menu-icon{display:none;color:#fff;font-size:24px;cursor:pointer;}
+
+/* HERO */
+.hero{
+  height:100vh;
+  background: linear-gradient(rgba(11,44,77,0.65), rgba(11,44,77,0.65)),
+    url("https://images.unsplash.com/photo-1581578731548-c64695cc6952") center/cover no-repeat;
+  display:flex;align-items:center;justify-content:flex-start;padding:0 60px;
+}
+.hero-content{
+  max-width:650px;color:#fff;animation:fadeSlide 1.2s ease forwards;
+}
+.hero-content h1{font-size:52px;line-height:1.2;margin-bottom:15px;}
+.hero-content p{margin:20px 0;font-size:18px;}
+.hero-content button{
+  padding:14px 28px;background:var(--accent);border:none;color:#fff;font-size:16px;cursor:pointer;border-radius:5px;transition:.3s;
+}
+.hero-content button:hover{transform:translateY(-3px);box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+
+/* SECTIONS */
+section{padding:100px 60px;}
+.section-title{font-size:36px;margin-bottom:50px;color:var(--primary);text-align:center;}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:35px;}
+.service-box{
+  background:#fff;padding:35px;border-radius:12px;text-align:center;transition:.5s;transform-style:preserve-3d;box-shadow:0 8px 25px rgba(0,0,0,0.1);
+}
+.service-box:hover{transform:rotateY(7deg) rotateX(4deg) translateY(-8px);box-shadow:0 15px 40px rgba(0,0,0,0.2);}
+.service-box i{font-size:45px;color:var(--accent);margin-bottom:15px;}
+
+/* GALLERY */
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.gallery img{width:100%;border-radius:12px;transition:.5s;box-shadow:0 10px 25px rgba(0,0,0,0.1);}
+.gallery img:hover{transform:scale(1.08) rotateZ(1deg);}
+
+/* TESTIMONIALS */
+.testimonials{background:#fff5e6;padding:100px 60px;}
+.testimonial-box{background:#fff;padding:30px;border-radius:12px;box-shadow:0 8px 25px rgba(0,0,0,0.1);margin-bottom:30px;text-align:center;transition:.3s;}
+.testimonial-box:hover{transform:translateY(-5px);}
+.testimonial-box p{font-style:italic;margin-bottom:15px;}
+.testimonial-box h4{color:var(--primary);font-weight:600;}
+
+/* WHY US */
+.why{background:#fff5e6;padding:100px 60px;}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:30px;}
+.feature{
+  background:#fff;padding:25px;border-left:5px solid var(--accent);box-shadow:0 8px 20px rgba(0,0,0,0.08);transition:.3s;
+}
+.feature:hover{transform:translateY(-5px);}
+
+/* CONTACT */
+.contact{background:var(--primary);color:#fff;padding:80px 60px;border-radius:15px;}
+.contact h2{margin-bottom:20px;}
+.contact .btn{margin-top:20px;background:var(--accent);color:#fff;padding:14px 28px;border:none;border-radius:5px;cursor:pointer;transition:.3s;}
+.contact .btn:hover{box-shadow:0 5px 15px rgba(0,0,0,0.3);}
+
+/* FOOTER */
+footer{background:var(--dark);color:#fff;text-align:center;padding:60px 60px;font-size:14px;line-height:1.6;}
+footer a{color:var(--accent);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+
+/* ANIMATIONS */
+@keyframes fadeSlide{0%{opacity:0;transform:translateX(-60px);}100%{opacity:1;transform:translateX(0);}}
+.reveal{opacity:0;transform:translateY(60px);transition:1s;}
+.reveal.active{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav ul{position:absolute;top:70px;right:0;background:var(--primary);flex-direction:column;width:220px;display:none;}
+  nav ul.show{display:flex;}
+  .menu-icon{display:block;}
+  .hero{padding:0 30px;}
+  .hero-content h1{font-size:38px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">🎨 Jerrys Painting</div>
+  <nav>
+    <ul id="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Blog</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+  <div class="menu-icon" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Premium Painting Services for Homes & Businesses</h1>
+    <p>Transforming interiors & exteriors with professional painting, trusted quality, and long-lasting results.</p>
+    <button>Get Free Quote</button>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section>
+<h2 class="section-title reveal">Our Painting Services</h2>
+<div class="services">
+  <div class="service-box reveal"><i class="fas fa-home"></i><h3>Residential Painting</h3><p>Beautiful finishes for your home interior and exterior.</p></div>
+  <div class="service-box reveal"><i class="fas fa-building"></i><h3>Commercial Painting</h3><p>Professional painting solutions for offices and shops.</p></div>
+  <div class="service-box reveal"><i class="fas fa-paint-roller"></i><h3>Interior Painting</h3><p>Modern, clean, and long-lasting interior finishes.</p></div>
+  <div class="service-box reveal"><i class="fas fa-city"></i><h3>Exterior Painting</h3><p>Durable, weather-resistant exterior coatings for buildings.</p></div>
+</div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+<h2 class="section-title reveal">Client Testimonials</h2>
+<div class="testimonial-box reveal">
+  <p>"Jerry and his team transformed my home with beautiful paintwork. Highly recommended!"</p>
+  <h4>– Sarah L.</h4>
+</div>
+<div class="testimonial-box reveal">
+  <p>"Professional and punctual painters. Great attention to detail!"</p>
+  <h4>– Mark T.</h4>
+</div>
+<div class="testimonial-box reveal">
+  <p>"We hired Jerrys Painting for our office, and the results are outstanding!"</p>
+  <h4>– Lisa W.</h4>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section>
+<h2 class="section-title reveal">Recent Projects</h2>
+<div class="gallery">
+  <img class="reveal" src="data:image/jpeg;base64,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" alt="Painting Project">
+  <img class="reveal" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWHMV3liVyDuugMnNjxopHgP5nD43G7NRq3A&s" alt="Painting Project">
+  <img class="reveal" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQLLZ7FyvEaXU8jUG01faWMwnB0Re_Z5z2Wrw&s" alt="Painting Project">
+</div>
+</section>
+
+<!-- WHY US -->
+<section class="why">
+<h2 class="section-title reveal">Why Choose Jerrys Painting</h2>
+<div class="features">
+  <div class="feature reveal">✔ Experienced & Skilled Painters</div>
+  <div class="feature reveal">✔ Premium Paint & Materials</div>
+  <div class="feature reveal">✔ On-Time Completion</div>
+  <div class="feature reveal">✔ Affordable Pricing</div>
+  <div class="feature reveal">✔ Free Estimates</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+<h2 class="reveal">Get Your Free Estimate</h2>
+<p class="reveal">📍 Service Area: Your City<br>📞 Phone: XXX-XXX-XXXX<br>📧 Email: your@email.com</p>
+<button class="btn reveal">Request Quote</button>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© 2026 Jerrys Painting Services Inc | Demo Website</p>
+<p>Follow us on  
+<a href="#"><i class="fab fa-facebook"></i> Facebook</a> | 
+<a href="#"><i class="fab fa-instagram"></i> Instagram</a> | 
+<a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+</p>
+<p>Designed by Professional Web Developer</p>
+</footer>
+
+<script>
+function toggleMenu(){document.getElementById("menu").classList.toggle("show");}
+
+// Scroll reveal animation
+const reveals=document.querySelectorAll('.reveal');
+window.addEventListener('scroll',()=>{
+  reveals.forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){el.classList.add('active');}
+  });
+});
+</script>
+</body>
+</html>
